@@ -454,6 +454,33 @@ void Game::Render()
         Text->RenderText("Income:"+std::to_string(GetSelectedCastleIncome()),this->Width/2,10.0f,1.0f);
         Text->RenderText("Press R to return to the center",10.0f,this->Height-30.0f,1.0f);
     }
+    RenderHelp();
+}
+
+void Game::RenderHelp()
+{
+    const float scale = 0.6f;
+
+    if (pressedKey != GLFW_KEY_H)
+    {
+        Text->RenderText("Hold H for help", 10.0f, 50.0f, scale);
+        return;
+    }
+
+    static const std::vector<std::string> lines = {
+        "CONTROLS",
+        "Hold 1-4 + click  - place unit (tier 1-4)",
+        "Hold 5 + click    - place farm",
+        "Hold 6-7 + click  - place tower (tier 1-2)",
+        "LMB               - select tile / move unit",
+        "WASD / scroll     - move / zoom map",
+        "ENTER             - end turn",
+        "R                 - back to castle"
+    };
+
+    const float lineH = 24.0f * scale * 1.4f;
+    for (size_t i = 0; i < lines.size(); i++)
+        Text->RenderText(lines[i], 10.0f, 50.0f + i * lineH, scale);
 }
 
 

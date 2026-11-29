@@ -96,6 +96,7 @@ public:
     void Update(float dt);
     void Resize(int width, int height);
     void Render();
+    void RenderHelp();
     std::map<int,bool> clickedMovingKeys{
         {GLFW_KEY_W,false},
         {GLFW_KEY_A,false},
