@@ -12,6 +12,12 @@ There is also a config.txt file there to change parameters of the game.
 ## Build
 
 You can also build the game yourself. It should pretty simple with cmake with all dependencies already included in the source code.
+It only compiles on g++ and MinGW. 
+```
+cmake -B build -G Ninja -DCMAKE_CXX_COMPILER=g++
+cmake --build build
+./build/anti
+```
 
 ## Controls
 
